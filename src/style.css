@@ -1,0 +1,37 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.title{
+    font-size:75px;
+    text-align:center;
+}
+.title2{
+    font-size:75px;
+    text-align:center;
+}
+.div1{
+    text-align:center;
+}
+
+.controler{
+    color: red;
+    font-size: 20px;
+    padding: 10px 0 0 0 ;
+    text-align:center;
+    button{
+        background-color: aqua;
+        border-radius:999px;
+        padding: 10px;
+        
+    }
+}
+
+.div2{
+    text-align:center;
+}
+
+.div3{
+    text-align:center;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ランキング！！</title>
+</head>
+
+<body>
+    <div class="div2">
+        <h1 id="result-ranking">ランキング(上位10位)</h1>
+    </div>
+    <div class="div2">
+        <h2 id="result"></h2>
+        <a href="/TOP">TOPページに戻る</a>
+    </div>
+</body>
+<script type="module">
+    let result
+    let ResultTextContent
+    let juni = 1
+    const dataList = []
+    const Result = document.querySelector("#result")
+    const getResult = async () => {
+        const data = await fetch("/get-ranking")
+        result = await data.json()
+        for await (const entry of result) {
+            dataList.push(entry.value)
+            const Timedate = new Date(entry.value.timestamp);
+            const formatted = `${Timedate.getFullYear()}/${Timedate.getMonth() + 1}/${Timedate.getDate()}/ ${Timedate.getHours()}:${Timedate.getMinutes()}:${Timedate.getSeconds()}`;
+            ResultTextContent = juni + "位" + "　" + entry.value.score + "語" + '　' + formatted
+            juni += 1
+
+            const newDiv = document.createElement("div");
+            newDiv.textContent = ResultTextContent;
+            document.body.appendChild(newDiv);
+
+            console.log(formatted);
+        }
+
+        console.log(dataList)
+    }
+    getResult();
+    // Result.textContent = 
+</script>
+
+</html>

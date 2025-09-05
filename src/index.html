@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイピングゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div>
+        <h1 class="title">タイピングゲーム</h1>
+    </div>
+    <div class="div1">
+        <h1 id="timer-area"></h1>
+        <h1 id="score-area"></h1>
+        <h3 id="finish-word"></h3>
+    </div>
+    <div class="controler">
+        <p>制限時間以内にどれくらい打てるのか！！</p>
+        <button id="start-btn" onclick="start()">スタート</button>
+        <button id="reset-btn" onclick="reset()">リセット</button>
+        <!-- <button onclick="post()">post</button> -->
+        <button onclick="Delete()">ランキングデータを消す</button>
+    </div>
+    <div class="div2">
+        <h1 id="word"></h1>
+        <h1 id="input-word"></h1>
+    </div>
+    <div class = "div3">
+        <br>
+        <a href="/ranking">ランキング</a>
+    </div>
+
+</body>
+<script type="module" src="main.js"></script>
+
+</html>
